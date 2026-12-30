@@ -86,3 +86,67 @@ here we obsreve when we send kubectl then check token clsuer name doing authenti
 now user add to eks system 
 
 
+suresh give olny eksdecribe permission but how to access pods deployments 
+
+clusterrole pv 
+role pvc 
+
+# service account: 
+
+service accoumt non human account like user account 
+service account for pod and application this for k8 objects 
+service account by deauly created when name space created 
+defaukt service account no permissions  
+
+# steps to createservice account:
+1. create oidc provider 
+2. create policy and attch permission 
+## OIDC provider
+trust and authecation provider
+
+REGION_CODE=us-east-1
+CLUSTER_NAME=roboshop
+ACC_ID=547520640015 
+
+```
+eksctl utils associate-iam-oidc-provider \
+    --region $REGION_CODE \
+    --cluster $CLUSTER_NAME \
+    --approve
+
+create one sercete 
+aws secrete manger 
+* crete policy : 
+serice->select secrete manager->give read ->get sercret value ->test->seletct secrete arn in created apsswird->next->give policy name ->create polict then clink on  
+
+---
+ eksctl create iamserviceaccount \
+  --cluster=$CLUSTER_NAME  \
+  --namespace=roboshop \
+  --name=roboshop-mysql-secrete-reader \                                     ->policy name 
+  --attach-policy-arn=arn:aws:iam::547520640015:policy/RoboShopMySQLSecreteReader \   ->secrete arn 
+  --override-existing-serviceaccounts \
+  --region $REGION_CODE \
+  --approve 
+
+  eksctl create iamserviceaccount \
+  --cluster=roboshop \
+  --namespace=roboshop \
+  --name=roboshop-mysql-secrete-reader \   # service account name 
+  --attach-policy-arn=arn:aws:iam::547520640015:policy/RoboShopMySQLSecreteReader \
+  --override-existing-serviceaccounts \
+  --region=us-east-1 \
+  --approve
+
+->eksctl create service account and create one role that role attach with service account 
+
+-> this command create iam role and service account and integrate them 
+-> HERe we add policy policy to service account to read secrets from aws secrete manager 
+kubectl get sa roboshop-mysql-secrete-reader -n roboshop -o yaml ->this create from yaml file 
+service account created also role 
+
+# aws cli secrete get secrete value 
+* aws secretsmanager get-secret-value \
+    --secret-id MyTestSecret
+
+create pod and run aws-cli command inside pod and define service account inside pod 

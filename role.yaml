@@ -8,37 +8,37 @@ rules:
   resources: ["pods"] # nouns
   verbs: ["get", "watch", "list",]
 --- 
-apiVersion: rbac.authorization.k8s.io/v1
-kind: Role
-metadata:
-  namespace: roboshop
-  name: roboshop-junior
-rules:
-- apiGroups: [""] # "" indicates the core API group
-  resources: ["pods"] # nouns
-  verbs: ["get", "watch", "list","create"]
-- apiGroups: ["apps"]
-  # at the HTTP level, the name of the resource for accessing Deployment
-  # objects is "deployments"
-  resources: ["deployments"]
-  verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
----
+# apiVersion: rbac.authorization.k8s.io/v1
+# kind: Role
+# metadata:
+#   namespace: roboshop
+#   name: roboshop-junior
+# rules:
+# - apiGroups: [""] # "" indicates the core API group
+#   resources: ["pods"] # nouns
+#   verbs: ["get", "watch", "list","create"]
+# - apiGroups: ["apps"]
+#   # at the HTTP level, the name of the resource for accessing Deployment
+#   # objects is "deployments"
+#   resources: ["deployments"]
+#   verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+# ---
 
-apiVersion: rbac.authorization.k8s.io/v1
-kind: RoleBinding
-metadata:
-  name: roboshop-junior
-  namespace: roboshop
-subjects:
-- kind: User
-  name: suresh
-  apiGroup: rbac.authorization.k8s.io
-roleRef:
-  kind: Role
-  name: roboshop-junior
-  apiGroup: rbac.authorization.k8s.io
+# apiVersion: rbac.authorization.k8s.io/v1
+# kind: RoleBinding
+# metadata:
+#   name: roboshop-junior
+#   namespace: roboshop
+# subjects:
+# - kind: User
+#   name: suresh
+#   apiGroup: rbac.authorization.k8s.io
+# roleRef:
+#   kind: Role
+#   name: roboshop-junior
+#   apiGroup: rbac.authorization.k8s.io
 
----
+# ---
 # apiVersion: rbac.authorization.k8s.io/v1
 # kind: Role
 # metadata:
@@ -66,43 +66,43 @@ roleRef:
 #   kind: Role #this must be Role or ClusterRole
 #   name: roboshop-lead # this must match the name of the Role or ClusterRole you wish to bind to
 #   apiGroup: rbac.authorization.k8s.io
-# ---
+# # ---
+# # apiVersion: rbac.authorization.k8s.io/v1
+# # kind: ClusterRole
+# # metadata:
+# #   name: roboshop-cluster
+# # rules:
+# # - apiGroups: [""]
+# #   resources: ["persistentvolumes"] # cluster level resource pv
+# #   verbs: ["get", "list", "watch"]
+# # ---
+# # apiVersion: rbac.authorization.k8s.io/v1
+# # # This role binding allows "jane" to read pods in the "default" namespace.
+# # # You need to already have a Role named "pod-reader" in that namespace.
+# # kind: ClusterRoleBinding
+# # metadata:
+# #   name: roboshop-cluster
+# # subjects:
+# # - kind: User
+# #   name: jane # "name" is case sensitive
+# #   apiGroup: rbac.authorization.k8s.io
+# # roleRef:
+# #   kind: ClusterRole #this must be Role or ClusterRole
+# #   name: roboshop-cluster # this must match the name of the Role or ClusterRole you wish to bind to
+# #   apiGroup: rbac.authorization.k8s.io
+
+
 # apiVersion: rbac.authorization.k8s.io/v1
-# kind: ClusterRole
+# kind: RoleBinding
 # metadata:
-#   name: roboshop-cluster
-# rules:
-# - apiGroups: [""]
-#   resources: ["persistentvolumes"] # cluster level resource pv
-#   verbs: ["get", "list", "watch"]
-# ---
-# apiVersion: rbac.authorization.k8s.io/v1
-# # This role binding allows "jane" to read pods in the "default" namespace.
-# # You need to already have a Role named "pod-reader" in that namespace.
-# kind: ClusterRoleBinding
-# metadata:
-#   name: roboshop-cluster
+#   name: roboshop-trainee
+#   namespace: roboshop
 # subjects:
 # - kind: User
-#   name: jane # "name" is case sensitive
+#   name: suresh
 #   apiGroup: rbac.authorization.k8s.io
 # roleRef:
-#   kind: ClusterRole #this must be Role or ClusterRole
-#   name: roboshop-cluster # this must match the name of the Role or ClusterRole you wish to bind to
+#   kind: Role
+#   name: roboshop-trainee
 #   apiGroup: rbac.authorization.k8s.io
-
-
-apiVersion: rbac.authorization.k8s.io/v1
-kind: RoleBinding
-metadata:
-  name: roboshop-trainee
-  namespace: roboshop
-subjects:
-- kind: User
-  name: suresh
-  apiGroup: rbac.authorization.k8s.io
-roleRef:
-  kind: Role
-  name: roboshop-trainee
-  apiGroup: rbac.authorization.k8s.io
 
