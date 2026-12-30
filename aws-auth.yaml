@@ -18,22 +18,46 @@
 #   namespace: kube-system # add this to eks system it will give access to roboshop-trainee
 #   uid: 7845b7ce-032a-4776-8920-26fcaf6bb08b
 
+# apiVersion: v1
+# data:
+#   mapRoles: |
+#     - rolearn: arn:aws:iam::936819548867:role/eksctl-roboshop-nodegroup-roboshop-NodeInstanceRole-Rq0qeR7VPCQH
+#       groups:
+#       - system:bootstrappers
+#       - system:nodes
+#       username: system:node:{{EC2PrivateDNSName}}
+#   mapUsers: |
+#     - groups:
+#       - roboshop-trainee
+#       userarn: arn:aws:iam::936819548867:user/suresh 
+#       username: suresh
+# kind: ConfigMap
+# metadata:
+#   creationTimestamp: "2026-07-18T09:04:08Z"
+#   name: aws-auth
+#   namespace: kube-system
+#   uid: bf2d4aaa-3190-4c0a-8858-6c130b999642
+
+## arn:aws:iam::936819548867:user/suresh
+
+#arn:aws:iam::936819548867:role/eksctl-roboshop-nodegroup-roboshop-NodeInstanceRole-Rq0qeR7VPCQH
+
+
 apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: aws-auth
+  namespace: kube-system
 data:
   mapRoles: |
-    - rolearn: arn:aws:iam::547520640015:role/eksctl-roboshop-nodegroup-roboshop-NodeInstanceRole-hXMKCdsp6wIe
+    - rolearn: arn:aws:iam::936819548867:role/eksctl-roboshop-nodegroup-roboshop-NodeInstanceRole-Rq0qeR7VPCQH
       groups:
       - system:bootstrappers
       - system:nodes
       username: system:node:{{EC2PrivateDNSName}}
+
   mapUsers: |
-    - groups:
-      - roboshop-trainee
-      userarn: arn:aws:iam::547520640015:user/suresh
+    - userarn: arn:aws:iam::936819548867:user/suresh
       username: suresh
-kind: ConfigMap
-metadata:
-  creationTimestamp: "2026-07-18T09:04:08Z"
-  name: aws-auth
-  namespace: kube-system
-  uid: bf2d4aaa-3190-4c0a-8858-6c130b999642
+      groups:
+      - roboshop-trainee
